@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Boat Security Headcount</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.6.0/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 10px; background: #f4f4f4; font-size: 15px; -webkit-text-size-adjust: 100%; }
+    input, select, button { padding: 12px; margin: 5px 0; font-size: 16px; width: 100%; box-sizing: border-box; -webkit-appearance: none; border-radius: 6px; }
+    select { background: white; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; border: none; font-weight: bold; cursor: pointer; touch-action: manipulation; }
+    .gsync { background: #d4edda; padding: 10px; border-radius: 8px; margin: 8px 0; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 13.5px; }
+    th, td { border: 1px solid #ddd; padding: 8px 6px; text-align: left; word-break: break-word; }
+    th { background: #007bff; color: white; font-size: 13px; }
+    .edit-btn { background: #ffc107; color: black; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
+    .delete-btn { background: #dc3545; color: white; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
+    #roleModal, #sectionModal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; padding: 10px; overflow: auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .option { padding: 14px; background: white; border: 1px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; font-size: 15px; color: black; }
+    .option:hover { background: #007bff; color: white; }
+
+    /* ==========================================================================
+       FLOATING ACTION BUTTON & UTILITY MENU STYLES
+       ========================================================================== */
+    .fab-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 4000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .fab-main-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #007bff;
+      color: white;
+      font-size: 24px;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .fab-main-btn:active { transform: scale(0.95); }
+    .fab-menu {
+      display: none;
+      flex-direction: column;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      min-width: 180px;
+    }
+    .fab-menu button {
+      margin: 4px 0;
+      text-align: left;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       ENTERPRISE FULL-SCREEN ADMIN ENVIRONMENT STYLES
+       ========================================================================== */
+    #adminControlConsole {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #0f172a; 
+      z-index: 5000;
+      padding: 24px;
+      overflow-y: auto;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .console-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .console-title {
+      margin: 0;
+      font-size: 24px;
+      color: #f8fafc;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .console-subtitle {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .console-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .console-layout { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .mgmt-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+    .card-meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+    }
+    .card-badge {
+      background: #334155;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .input-group-label {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .admin-input-text {
+      background: #0f172a !important;
+      border: 1px solid #475569 !important;
+      color: #f8fafc !important;
+      border-radius: 6px !important;
+      transition: border-color 0.15s ease;
+    }
+    .admin-input-text:focus {
+      border-color: #38bdf8 !important;
+      outline: none;
+    }
+    .admin-select-list {
+      background: #0f172a !important;
+      border: 1px solid #475569 !important;
+      color: #f8fafc !important;
+      border-radius: 6px !important;
+      height: 160px !important;
+      font-family: monospace;
+    }
+    .action-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 16px 0;
+    }
+    .btn-admin-primary { background: #0284c7; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; }
+    .btn-admin-primary:hover { background: #0369a1; }
+    .btn-admin-secondary { background: #f59e0b; color: #0f172a; font-weight: 600; border-radius: 6px; cursor: pointer; }
+    .btn-admin-secondary:hover { background: #d97706; }
+    .btn-admin-danger { background: #ef4444; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 6px; width: 100%; border: none; padding: 12px; font-size: 14px; }
+    .btn-admin-danger:hover { background: #dc2626; }
+    .btn-console-close { background: #475569; color: #f8fafc; font-weight: 600; font-size: 13px; width: auto; padding: 8px 18px; cursor: pointer; }
+    .btn-console-close:hover { background: #334155; }
+  </style>
+</head>
+<body>
+  <h1 style="margin:8px 0; font-size:20px;">🚤 Boat Security Headcount</h1>
+
+  <div class="gsync">
+    <strong>Google Sheets Sync Layer</strong><br>
+    <input type="text" id="scriptUrl" placeholder="Paste Web App URL here">
+    <div class="btn-grid">
+      <button onclick="saveScriptUrl()" style="background:#4b5563;">Save URL</button>
+      <button onclick="loadFromSheet()" style="background:#0284c7;">📥 Load From Sheet</button>
+      <button onclick="syncToSheet()" style="background:#ea580c;">📤 Sync To Sheet</button>
+      <button onclick="exportExcel()" style="background:#16a34a;">💾 Excel Export</button>
+    </div>
+  </div>
+
+  <h2>Add New Entry</h2>
+  <input type="text" id="name" placeholder="Name" required>
+  
+  <button onclick="openRoleModal()" style="background:#28a745;">Select Role (2 Columns)</button>
+  <input type="text" id="roleInput" placeholder="Role - edit here if needed" style="margin-top:5px;">
+  
+  <button onclick="openSectionModal()" style="background:#17a2b8;">Select Section (2 Columns)</button>
+  <input type="text" id="sectionInput" placeholder="Section / Location - edit here if needed" style="margin-top:5px;">
+  
+  <select id="status">
+    <option value="On Board">On Board</option>
+    <option value="Off Board">Off Board</option>
+  </select>
+  
+  <input type="text" id="notes" placeholder="Notes">
+  <button onclick="addEntry()">Add Entry</button>
+
+  <div style="margin:12px 0;">
+    <input type="text" id="search" placeholder="Search..." onkeyup="filterTable()">
+    <select id="dateRange" onchange="filterTable()">
+      <option value="30">Past 30 Days</option>
+      <option value="thisMonth">This Month</option>
+      <option value="lastMonth">Last Month</option>
+      <option value="all">All Records</option>
+    </select>
+  </div>
+
+  <p><strong>Total Shown: <span id="count">0</span></strong></p>
+  
+  <div class="table-container" id="pdfReportWrapper">
+    <table id="dataTable">
+      <thead><tr>
+        <th>Time</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Section</th>
+        <th>Notes</th>
+        <th class="actions-column">Actions</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div style="margin:25px 0 10px 0; padding:15px; background: #e2e8f0; border-radius:8px; border:1px solid #cbd5e1;">
+    <strong style="font-size:14px; color:#1e293b; display:block; margin-bottom:5px;">💬 WhatsApp & Clipboard Exchange Engine</strong>
+    <p style="font-size:12px; color:#475569; margin: 0 0 10px 0;">Generate plain text blocks to share or paste text from a received WhatsApp report to import records directly.</p>
+    
+    <div class="btn-grid" style="margin-bottom:6px;">
+      <button onclick="executeClipboardCopyOnly()" style="background:#6366f1; font-weight:bold; font-size:13px;">📋 Copy Box Content</button>
+      <button onclick="executeClipboardPasteOnly()" style="background:#ec4899; font-weight:bold; font-size:13px;">📋 Paste from Clipboard</button>
+    </div>
+
+    <textarea id="rawTextBackupArea" placeholder="Text report output shows here... Or paste an incoming WhatsApp log stream directly into this box to restore/import." style="width:100%; height:140px; padding:8px; border-radius:6px; font-family:monospace; font-size:12px; box-sizing:border-box; border:1px solid #cbd5e1; resize:vertical; background: #ffffff; color:#000000;"></textarea>
+    
+    <div class="btn-grid" style="margin-top:6px;">
+      <button onclick="generateRawTextPayload()" style="background:#475569; font-weight:bold; font-size:13px;">⚙️ Generate Logs to Box</button>
+      <button onclick="restoreFromRawTextPayload()" style="background:#25d366; font-weight:bold; font-size:13px; color:#ffffff;">📥 Parse & Import Box Text</button>
+    </div>
+
+    <button onclick="clearAllDataEntries()" style="background:#dc3545; font-weight:bold; font-size:14px; margin-top:10px; padding:12px;">🗑️ Clear All Local Data (Reset Day)</button>
+  </div>
+
+  <div id="roleModal">
+    <div style="background:white; padding:15px; border-radius:10px; max-width:600px; margin:30px auto;">
+      <span onclick="closeRoleModal()" style="float:right; font-size:28px; cursor:pointer; color: black; padding: 0 10px;">×</span>
+      <h3 style="color: black;">Select Role</h3>
+      <div id="roleGrid" class="grid"></div>
+    </div>
+  </div>
+
+  <div id="sectionModal">
+    <div style="background:white; padding:15px; border-radius:10px; max-width:600px; margin:30px auto;">
+      <span onclick="closeSectionModal()" style="float:right; font-size:28px; cursor:pointer; color: black; padding: 0 10px;">×</span>
+      <h3 style="color: black;">Select Section</h3>
+      <div id="sectionGrid" class="grid"></div>
+    </div>
+  </div>
+
+  <div id="editModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:1000; padding:15px; overflow:auto;">
+    <div style="background:white; padding:20px; border-radius:10px; max-width:500px; margin:40px auto;">
+      <h3 style="color:black;">Edit Entry</h3>
+      <input type="text" id="editName" placeholder="Name" style="border: 1px solid #ccc; color: black;">
+      <input type="text" id="editRole" placeholder="Role" style="border: 1px solid #ccc; color: black;">
+      <input type="text" id="editSection" placeholder="Section" style="border: 1px solid #ccc; color: black;">
+      <input type="text" id="editNotes" placeholder="Notes" style="border: 1px solid #ccc; color: black;">
+      <button onclick="saveEdit()" style="background:#10b981; margin-top:10px;">Save Changes</button>
+      <button onclick="closeEditModal()" style="background:#6c757d; margin-top:5px;">Cancel</button>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px; padding: 15px 0; border-top: 1px dashed #cbd5e1;">
+    <button onclick="verifyAdminAccess()" style="background:#0f172a; font-weight:bold; font-size:14px; letter-spacing:0.3px;">⚙️ Open System Administration Console</button>
+  </div>
+
+  <div class="fab-container">
+    <div id="fabActionMenu" class="fab-menu">
+      <button onclick="exportExcel()" style="background:#16a34a;">📊 Download Excel (XL)</button>
+      <button onclick="executeDirectPdfDownload()" style="background:#dc2626;">📄 Save as PDF Document</button>
+      <button onclick="dispatchWhatsAppReport()" style="background:#25d366;">💬 Share via WhatsApp</button>
+    </div>
+    <button onclick="toggleFloatingActionHub()" class="fab-main-btn" id="fabPrimaryTrigger">⚡</button>
+  </div>
+
+  <div id="adminControlConsole">
+    <div class="console-wrapper">
+      <div class="console-header">
+        <div>
+          <h2 class="console-title">⚙️ System Configuration Console</h2>
+          <p class="console-subtitle">Modify internal metadata dictionaries, global lookup values, and operational arrays securely.</p>
+        </div>
+        <button onclick="terminateConsoleSession()" class="btn-console-close">🔒 Lock & Exit Console</button>
+      </div>
+
+      <div class="console-layout">
+        <div class="mgmt-card">
+          <div class="card-meta-header">
+            <span class="card-title">🎭 Roles Metadata Dictionary</span>
+            <span id="roleCountBadge" class="card-badge">0 items</span>
+          </div>
+          
+          <label class="input-group-label">Active Working Input String</label>
+          <input type="text" id="consoleRoleInput" class="admin-input-text" placeholder="Specify unique role label...">
+          
+          <div class="action-btn-row">
+            <button onclick="executeAddRole()" class="btn-admin-primary">+ Append New Item</button>
+            <button onclick="executeUpdateRole()" class="btn-admin-secondary">💾 Save Selected Edit</button>
+          </div>
+          
+          <label class="input-group-label">Global Registry Dataset Lookups</label>
+          <select id="consoleRoleSelect" size="10" onchange="syncRoleInputFromSelection()" class="admin-select-list" style="width: 100%; margin-bottom: 5px;"></select>
+          
+          <button onclick="executeDeleteRole()" class="btn-admin-danger">🗑️ Purge Target Item From Array</button>
+        </div>
+
+        <div class="mgmt-card">
+          <div class="card-meta-header">
+            <span class="card-title">📍 Fleet Sections & Locations Dictionary</span>
+            <span id="sectionCountBadge" class="card-badge">0 items</span>
+          </div>
+          
+          <label class="input-group-label">Active Working Input String</label>
+          <input type="text" id="consoleSectionInput" class="admin-input-text" placeholder="Specify unique area label...">
+          
+          <div class="action-btn-row">
+            <button onclick="executeAddSection()" class="btn-admin-primary">+ Append New Item</button>
+            <button onclick="executeUpdateSection()" class="btn-admin-secondary">💾 Save Selected Edit</button>
+          </div>
+          
+          <label class="input-group-label">Global Registry Dataset Lookups</label>
+          <select id="consoleSectionSelect" size="10" onchange="syncSectionInputFromSelection()" class="admin-select-list" style="width: 100%; margin-bottom: 5px;"></select>
+          
+          <button onclick="executeDeleteSection()" class="btn-admin-danger">🗑️ Purge Target Item From Array</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem('boatHeadcount')) || [];
+    let scriptUrl = localStorage.getItem('gsScriptUrl') || '';
+    let editingIndex = -1;
+
+    const defaultRoles = ["Boat Captain","First Mate","Diving Instructor","Dive Master","Diver","Deckhand","Bosun","Engineer","Mechanic","Crew Member","Security Officer","Safety Officer","Medical Officer","Cook","Steward","Chef","Hostess","Guide","Photographer","Passenger","Guest"];
+    const defaultSections = ["Bridge","Deck","Engine Room","Galley","Cabin","Bow","Stern","Main Deck","Upper Deck","Lower Deck"];
+
+    let rolesList = JSON.parse(localStorage.getItem('boatRoles')) || defaultRoles;
+    let sectionsList = JSON.parse(localStorage.getItem('boatSections')) || defaultSections;
+
+    document.getElementById('scriptUrl').value = scriptUrl;
+
+    function saveToLocal() { localStorage.setItem('boatHeadcount', JSON.stringify(data)); }
+    
+    function saveListsToLocal() {
+      localStorage.setItem('boatRoles', JSON.stringify(rolesList));
+      localStorage.setItem('boatSections', JSON.stringify(sectionsList));
+      refreshConsoleControls();
+    }
+
+    function openRoleModal() {
+      document.getElementById('roleModal').style.display = 'block';
+      const grid = document.getElementById('roleGrid');
+      grid.innerHTML = '';
+      rolesList.forEach(role => {
+        const div = document.createElement('div');
+        div.className = 'option';
+        div.textContent = role;
+        div.onclick = () => {
+          document.getElementById('roleInput').value = role;
+          closeRoleModal();
+        };
+        grid.appendChild(div);
+      });
+    }
+    function closeRoleModal() { document.getElementById('roleModal').style.display = 'none'; }
+
+    function openSectionModal() {
+      document.getElementById('sectionModal').style.display = 'block';
+      const grid = document.getElementById('sectionGrid');
+      grid.innerHTML = '';
+      sectionsList.forEach(sec => {
+        const div = document.createElement('div');
+        div.className = 'option';
+        div.textContent = sec;
+        div.onclick = () => {
+          document.getElementById('sectionInput').value = sec;
+          closeSectionModal();
+        };
+        grid.appendChild(div);
+      });
+    }
+    function closeSectionModal() { document.getElementById('sectionModal').style.display = 'none'; }
+
+    function addEntry() {
+      const role = document.getElementById('roleInput').value.trim();
+      const section = document.getElementById('sectionInput').value.trim();
+      const name = document.getElementById('name').value.trim();
+
+      if (!name) return alert("❌ Name is required!");
+
+      const entry = {
+        id: Date.now(),
+        timestamp: new Date().toISOString(),
+        name: name,
+        role: role || 'Not Specified',
+        status: document.getElementById('status').value,
+        section: section || '',
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      data.unshift(entry);
+      saveToLocal();
+      filterTable();
+
+      alert("✅ Entry Added!");
+      document.getElementById('name').value = '';
+      document.getElementById('notes').value = '';
+    }
+
+    function filterTable() {
+      const search = document.getElementById('search').value.toLowerCase();
+      const range = document.getElementById('dateRange').value;
+
+      const filtered = data.filter(row => {
+        const matches = [row.name, row.role, row.notes, row.section].some(f => (f || '').toLowerCase().includes(search));
+        if (!matches) return false;
+
+        const entryDate = new Date(row.timestamp);
+        const now = new Date();
+        if (range === "30") return (now - entryDate) / (86400000) <= 30;
+        if (range === "thisMonth") return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
+        if (range === "lastMonth") {
+          let m = now.getMonth() - 1; let y = now.getFullYear();
+          if (m < 0) { m = 11; y--; }
+          return entryDate.getMonth() === m && entryDate.getFullYear() === y;
+        }
+        return true;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(filteredData) {
+      const tbody = document.querySelector('#dataTable tbody');
+      tbody.innerHTML = '';
+      filteredData.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(row.timestamp).toLocaleString()}</td>
+          <td>${row.name}</td>
+          <td>${row.role}</td>
+          <td>${row.status}</td>
+          <td>${row.section || ''}</td>
+          <td>${row.notes || ''}</td>
+          <td class="actions-column">
+            <button onclick="editEntry(${idx})" class="edit-btn">Edit</button>
+            <button onclick="deleteEntry(${idx})" class="delete-btn">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('count').textContent = filteredData.length;
+    }
+
+    function editEntry(idx) {
+      const realIndex = data.findIndex(r => r.id === data[idx].id);
+      if (realIndex === -1) return;
+      editingIndex = realIndex;
+      const entry = data[realIndex];
+      document.getElementById('editName').value = entry.name;
+      document.getElementById('editRole').value = entry.role;
+      document.getElementById('editSection').value = entry.section || '';
+      document.getElementById('editNotes').value = entry.notes || '';
+      document.getElementById('editModal').style.display = 'block';
+    }
+
+    function saveEdit() {
+      if (editingIndex === -1) return;
+      const entry = data[editingIndex];
+      entry.name = document.getElementById('editName').value.trim();
+      entry.role = document.getElementById('editRole').value.trim();
+      entry.section = document.getElementById('editSection').value.trim();
+      entry.notes = document.getElementById('editNotes').value.trim();
+      saveToLocal();
+      filterTable();
+      closeEditModal();
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+      editingIndex = -1;
+    }
+
+    function deleteEntry(idx) {
+      if (!confirm("Delete this entry?")) return;
+      const realIndex = data.findIndex(r => r.id === data[idx].id);
+      if (realIndex > -1) {
+        data.splice(realIndex, 1);
+        saveToLocal();
+        filterTable();
+      }
+    }
+
+    function saveScriptUrl() {
+      scriptUrl = document.getElementById('scriptUrl').value.trim();
+      localStorage.setItem('gsScriptUrl', scriptUrl);
+      alert("✅ Web App Sync URL Saved!");
+    }
+
+    /* ==========================================================================
+       SECURE GOOGLE SHEETS LIVE INTEGRATION ENGINE API CONNECTORS
+       ========================================================================== */
+    function loadFromSheet() {
+      if (!scriptUrl) return alert("❌ Setup Required: Please configure your deployed Web App URL string first!");
+      
+      alert("📡 Contacting Secure API Ecosystem... Please wait.");
+      fetch(scriptUrl)
+        .then(response => response.json())
+        .then(remotePayload => {
+          if (remotePayload.error) {
+            alert(`⚠️ Server Response: ${remotePayload.error}`);
+          } else if (Array.isArray(remotePayload)) {
+            data = remotePayload;
+            saveToLocal();
+            filterTable();
+            alert(`📥 Load Successful! Synchronized ${remotePayload.length} entries.`);
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          alert("❌ Access Error: Drop encountered. Verify code is set to 'Anyone' on deployment layout.");
+        });
+    }
+
+    function syncToSheet() {
+      if (!scriptUrl) return alert("❌ Configuration Deficit: Missing master server script API routing address.");
+      if (data.length === 0) return alert("⚠️ Empty State: Local database cache log stream contains no items to send.");
+
+      if (!confirm(`🚀 Initialize Sync: You are about to transmit ${data.length} records. Continue?`)) return;
+
+      fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        alert("📤 Data Packet Dispatched safely.");
+      })
+      .catch(err => {
+        console.error(err);
+        alert("❌ Transmission Exception: Cloud data stream handshake connection failure.");
+      });
+    }
+
+    /* ==========================================================================
+       EXPORT TO EXCEL METRIC COMPILATION (DYNAMIC COLUMN AUTO-FIT)
+       ========================================================================== */
+    function exportExcel() {
+      const menu = document.getElementById('fabActionMenu');
+      if(menu && menu.style.display === 'flex') toggleFloatingActionHub();
+      
+      if(data.length === 0) return alert("❌ Process Aborted: Current view is empty.");
+      
+      let worksheetData = data.map(row => ({
+        "Time Stamp Log": new Date(row.timestamp).toLocaleString(),
+        "Full Legal Name": row.name,
+        "Assigned Duty Role": row.role,
+        "Boarding Status": row.status,
+        "Target Fleet Section": row.section || 'Unassigned Area',
+        "Operator Notes Field": row.notes || ''
+      }));
+
+      let wb = XLSX.utils.book_new();
+      let ws = XLSX.utils.json_to_sheet(worksheetData);
+
+      const maxColWidths = [];
+      worksheetData.forEach(row => {
+        Object.keys(row).forEach((key, colIndex) => {
+          const valueStr = row[key] ? row[key].toString() : '';
+          const currentLength = Math.max(valueStr.length, key.length);
+          if (!maxColWidths[colIndex] || currentLength > maxColWidths[colIndex]) {
+            maxColWidths[colIndex] = currentLength;
+          }
+        });
+      });
+      ws['!cols'] = maxColWidths.map(width => ({ wch: width + 5 }));
+
+      XLSX.utils.book_append_sheet(wb, ws, "Headcount Database");
+      XLSX.writeFile(wb, `Security_Headcount_Report_${new Date().toISOString().split('T')[0]}.xlsx`);
+    }
+
+    /* ==========================================================================
+       TRUE DIRECT PDF DOWNLOAD ENGINE RUNTIME via NATIVE jspdf + jspdf-autotable (iOS & Android Hardened)
+       ========================================================================== */
+    function executeDirectPdfDownload() {
+      toggleFloatingActionHub();
+      if (data.length === 0) return alert("⚠️ Log dataset registry empty. Nothing to print onto PDF layout.");
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(18);
+      doc.setTextColor(0, 123, 255); 
+      doc.text("🚤 Boat Security Headcount Logs", 14, 15);
+
+      doc.setFont("Helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(100, 116, 139);
+      const executionTimestampStr = `Generated on: ${new Date().toLocaleString()} | Count: ${data.length}`;
+      doc.text(executionTimestampStr, 14, 21);
+
+      const tableRowsData = data.map(item => [
+        new Date(item.timestamp).toLocaleString(),
+        item.name,
+        item.role,
+        item.status,
+        item.section || '',
+        item.notes || ''
+      ]);
+
+      const tableHeaders = [["Time", "Name", "Role", "Status", "Section", "Notes"]];
+
+      doc.autoTable({
+        head: tableHeaders,
+        body: tableRowsData,
+        startY: 26,
+        theme: 'grid',
+        headStyles: { fillColor: [0, 123, 255], textColor: [255, 255, 255], fontStyle: 'bold' },
+        styles: { font: "Helvetica", fontSize: 9, overflow: 'linebreak', cellPadding: 3 },
+        columnStyles: {
+          0: { cellWidth: 38 }, 
+          1: { cellWidth: 35 }, 
+          2: { cellWidth: 35 }, 
+          3: { cellWidth: 25 }, 
+          4: { cellWidth: 35 }, 
+          5: { cellWidth: 'auto' } 
+        }
+      });
+
+      const filename = `Boat_Headcount_Report_${new Date().toISOString().split('T')[0]}.pdf`;
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        const blobUri = doc.output('bloburl');
+        window.location.href = blobUri;
+      } else {
+        doc.save(filename);
+      }
+    }
+
+    /* ==========================================================================
+       WHATSAPP STANDARD TEXT STRUCTURE GENERATOR ENGINE
+       ========================================================================== */
+    function generateRawTextPayload() {
+      if(data.length === 0) return alert("⚠️ No log entries exist to generate text backup data.");
+      
+      let textOutput = "📋 BOAT SECURITY HEADCOUNT REPORT\n";
+      textOutput += `Generated: ${new Date().toLocaleString()}\n`;
+      textOutput += "====================================\n\n";
+      
+      data.forEach((item) => {
+        textOutput += `📌 NAME: ${item.name}\n`;
+        textOutput += `ROLE: ${item.role}\n`;
+        textOutput += `STATUS: ${item.status}\n`;
+        textOutput += `SECTION: ${item.section || 'N/A'}\n`;
+        textOutput += `NOTES: ${item.notes || 'None'}\n`;
+        textOutput += `TIME: ${item.timestamp}\n`;
+        textOutput += "------------------------------------\n";
+      });
+
+      document.getElementById('rawTextBackupArea').value = textOutput.trim();
+      alert("⚙️ Standard formatting generated into the text field below!");
+    }
+
+    function executeClipboardCopyOnly() {
+      const targetArea = document.getElementById('rawTextBackupArea');
+      if(!targetArea.value.trim()) return alert("⚠️ Text area is empty! Generate logs first.");
+      
+      targetArea.select();
+      targetArea.setSelectionRange(0, 99999);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(targetArea.value.trim())
+          .then(() => alert("📋 Content successfully copied to clipboard! Ready to paste into WhatsApp."))
+          .catch(() => runLegacyFallbackCopy(targetArea.value.trim()));
+      } else {
+        runLegacyFallbackCopy(targetArea.value.trim());
+      }
+    }
+
+    function runLegacyFallbackCopy(text) {
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) alert("📋 Content successfully copied to clipboard! (Fallback Mode)");
+        else alert("❌ Clipboard copying failed. Please select text manually.");
+      } catch (err) {
+        alert("❌ Clipboard copying failed. Please select text manually.");
+      }
+    }
+
+    function executeClipboardPasteOnly() {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText()
+          .then(clipText => {
+            if(!clipText.trim()) return alert("⚠️ Clipboard appears to be empty.");
+            document.getElementById('rawTextBackupArea').value = clipText.trim();
+            alert("📋 Text successfully pasted from clipboard!");
+          })
+          .catch(() => {
+            alert("💡 Mobile Notice: Press down directly inside the text window to paste manually via the native mobile popover menu.");
+          });
+      } else {
+        alert("💡 Mobile Notice: Press down directly inside the text window to paste manually via the native mobile popover menu.");
+      }
+    }
+
+    /* ==========================================================================
+       DYNAMICS PARSER: WHATSAPP FORMAT TEXT BACKWARD IMPORT ENGINE
+       ========================================================================== */
+    function restoreFromRawTextPayload() {
+      const textSource = document.getElementById('rawTextBackupArea').value.trim();
+      if(!textSource) return alert("❌ Error: Please paste or load the target text layout inside the exchange box first.");
+      
+      try {
+        // Splitting dataset entries cleanly by looking for custom structural horizontal rule cuts
+        const rawBlocks = textSource.split(/------------------------------------/);
+        const importedArray = [];
+        let seedId = Date.now();
+
+        rawBlocks.forEach(block => {
+          if (!block.trim()) return;
+          
+          let entry = { id: seedId++, timestamp: new Date().toISOString() };
+          const lines = block.split('\n');
+          
+          lines.forEach(line => {
+            // Processing both clean and bold line variables cleanly
+            let cleanLine = line.replace(/\*/g, '').trim(); 
+            const delimiterIndex = cleanLine.indexOf(':');
+            if (delimiterIndex === -1) return;
+            
+            const labelKey = cleanLine.substring(0, delimiterIndex).replace('📌', '').trim().toUpperCase();
+            const fieldVal = cleanLine.substring(delimiterIndex + 1).trim();
+            
+            if (labelKey === "NAME") entry.name = fieldVal;
+            if (labelKey === "ROLE") entry.role = fieldVal || 'Not Specified';
+            if (labelKey === "STATUS") entry.status = fieldVal || 'On Board';
+            if (labelKey === "SECTION") entry.section = (fieldVal === 'N/A') ? '' : fieldVal;
+            if (labelKey === "NOTES") entry.notes = (fieldVal === 'None') ? '' : fieldVal;
+            if (labelKey === "TIME") entry.timestamp = fieldVal || new Date().toISOString();
+          });
+
+          if (entry.name) {
+            importedArray.push(entry);
+          }
+        });
+
+        if(importedArray.length > 0) {
+          if(confirm(`⚠️ Confirm Import: Do you want to overwrite your active app session with these ${importedArray.length} items parsed from the text area layout?`)) {
+            data = importedArray;
+            saveToLocal();
+            filterTable();
+            alert("💾 Local Logs Successfully Parsed and Imported!");
+          }
+        } else {
+          alert("❌ Parsing Failure: The data structure could not be mapped. Make sure you are copying the full text output accurately.");
+        }
+      } catch(e) {
+        alert("❌ Import Cancelled: Structural exceptions detected during parsing execution.");
+      }
+    }
+
+    /* ==========================================================================
+       LOCAL CLEANUP FUNCTIONALITY
+       ========================================================================== */
+    function clearAllDataEntries() {
+      if (data.length === 0) {
+        return alert("⚠️ The list is already completely empty. No data to clear.");
+      }
+      
+      const firstConfirm = confirm("⚠️ WARNING: You are about to wipe out ALL headcount records currently saved on this device. This cannot be undone.");
+      if (firstConfirm) {
+        const secondConfirm = confirm("🚨 ARE YOU SURE? Confirming this will clear out your dashboard for a fresh log session.");
+        if (secondConfirm) {
+          data = [];
+          saveToLocal();
+          filterTable();
+          document.getElementById('rawTextBackupArea').value = '';
+          alert("🗑️ All headcount records have been purged. Your local view is ready for another day!");
+        }
+      }
+    }
+
+    /* ==========================================================================
+       FLOATING ACTION HUB CAPABILITIES
+       ========================================================================== */
+    function toggleFloatingActionHub() {
+      const menu = document.getElementById('fabActionMenu');
+      const trigger = document.getElementById('fabPrimaryTrigger');
+      if (menu.style.display === 'flex') {
+        menu.style.display = 'none';
+        trigger.textContent = '⚡';
+        trigger.style.background = '#007bff';
+      } else {
+        menu.style.display = 'flex';
+        trigger.textContent = '×';
+        trigger.style.background = '#475569';
+      }
+    }
+
+    function dispatchWhatsAppReport() {
+      toggleFloatingActionHub();
+      if(data.length === 0) return alert("⚠️ Log dataset registry empty. Nothing to report summary.");
+      
+      generateRawTextPayload();
+      const textReport = document.getElementById('rawTextBackupArea').value;
+      const encodedMsg = encodeURIComponent(textReport);
+      window.open(`https://api.whatsapp.com/send?text=${encodedMsg}`, '_blank');
+    }
+
+    /* ==========================================================================
+       ENTERPRISE CONSOLE LOGIC SUITE
+       ========================================================================= */
+    function verifyAdminAccess() {
+      const securityToken = prompt("🔒 Restricted Access Layer. Provide Console Master Password:");
+      if (securityToken === "1234") {
+        document.getElementById('adminControlConsole').style.display = 'block';
+        refreshConsoleControls();
+      } else if (securityToken !== null) {
+        alert("❌ Authentication Failure: Invalid Admin Key Signature.");
+      }
+    }
+
+    function terminateConsoleSession() {
+      document.getElementById('adminControlConsole').style.display = 'none';
+    }
+
+    function refreshConsoleControls() {
+      const roleSelect = document.getElementById('consoleRoleSelect');
+      const sectionSelect = document.getElementById('consoleSectionSelect');
+      
+      roleSelect.innerHTML = '';
+      sectionSelect.innerHTML = '';
+
+      rolesList.forEach((val, idx) => {
+        let opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `[Idx: ${String(idx).padStart(2, '0')}] ${val}`;
+        roleSelect.appendChild(opt);
+      });
+
+      sectionsList.forEach((val, idx) => {
+        let opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `[Idx: ${String(idx).padStart(2, '0')}] ${val}`;
+        sectionSelect.appendChild(opt);
+      });
+
+      document.getElementById('roleCountBadge').textContent = `${rolesList.length} items registered`;
+      document.getElementById('sectionCountBadge').textContent = `${sectionsList.length} items registered`;
+      
+      syncRoleInputFromSelection();
+      syncSectionInputFromSelection();
+    }
+
+    function syncRoleInputFromSelection() {
+      const sel = document.getElementById('consoleRoleSelect');
+      document.getElementById('consoleRoleInput').value = (sel.selectedIndex !== -1) ? rolesList[sel.value] : '';
+    }
+
+    function syncSectionInputFromSelection() {
+      const sel = document.getElementById('consoleSectionSelect');
+      document.getElementById('consoleSectionInput').value = (sel.selectedIndex !== -1) ? sectionsList[sel.value] : '';
+    }
+
+    function executeAddRole() {
+      const targetStr = document.getElementById('consoleRoleInput').value.trim();
+      if(!targetStr) return alert("❌ Error: String field is empty.");
+      rolesList.push(targetStr);
+      saveListsToLocal();
+    }
+
+    function executeUpdateRole() {
+      const sel = document.getElementById('consoleRoleSelect');
+      if(sel.selectedIndex === -1) return alert("❌ Operation Error: Please select an item from the registry list first.");
+      const targetStr = document.getElementById('consoleRoleInput').value.trim();
+      if(!targetStr) return alert("❌ Error: String update definition empty.");
+      rolesList[sel.value] = targetStr;
+      saveListsToLocal();
+    }
+
+    function executeDeleteRole() {
+      const sel = document.getElementById('consoleRoleSelect');
+      if(sel.selectedIndex === -1) return alert("❌ Operation Error: You must pick an item first.");
+      if(!confirm(`Confirm removal of item "${rolesList[sel.value]}" permanently?`)) return;
+      rolesList.splice(sel.value, 1);
+      saveListsToLocal();
+    }
+
+    function executeAddSection() {
+      const targetStr = document.getElementById('consoleSectionInput').value.trim();
+      if(!targetStr) return alert("❌ Error: String field is empty.");
+      sectionsList.push(targetStr);
+      saveListsToLocal();
+    }
+
+    function executeUpdateSection() {
+      const sel = document.getElementById('consoleSectionSelect');
+      if(sel.selectedIndex === -1) return alert("❌ Operation Error: Please select an item from the registry list first.");
+      const targetStr = document.getElementById('consoleSectionInput').value.trim();
+      if(!targetStr) return alert("❌ Error: String update definition empty.");
+      sectionsList[sel.value] = targetStr;
+      saveListsToLocal();
+    }
+
+    function executeDeleteSection() {
+      const sel = document.getElementById('consoleSectionSelect');
+      if(sel.selectedIndex === -1) return alert("❌ Operation Error: You must pick an item first.");
+      if(!confirm(`Confirm removal of item "${sectionsList[sel.value]}" permanently?`)) return;
+      sectionsList.splice(sel.value, 1);
+      saveListsToLocal();
+    }
+
+    filterTable();
+  </script>
+</body>
+</html>
