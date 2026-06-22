@@ -12,185 +12,126 @@
     input, select, button { padding: 12px; margin: 5px 0; font-size: 16px; width: 100%; box-sizing: border-box; -webkit-appearance: none; border-radius: 6px; }
     select { background: white; border: 1px solid #ccc; }
     button { background: #007bff; color: white; border: none; font-weight: bold; cursor: pointer; touch-action: manipulation; }
-    .gsync { background: #d4edda; padding: 10px; border-radius: 8px; margin: 8px 0; }
-    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .gsync { background: #d4edda; padding: 10px; border-radius: 8px; margin: 8px 0; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: white; font-size: 13.5px; }
     th, td { border: 1px solid #ddd; padding: 8px 6px; text-align: left; word-break: break-word; }
     th { background: #007bff; color: white; font-size: 13px; }
-    .edit-btn { background: #ffc107; color: black; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
-    .delete-btn { background: #dc3545; color: white; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
+  .edit-btn { background: #ffc107; color: black; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
+  .delete-btn { background: #dc3545; color: white; font-size: 12px; padding: 6px 10px; width: auto; display: inline-block; }
     #roleModal, #sectionModal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; padding: 10px; overflow: auto; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .option { padding: 14px; background: white; border: 1px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; font-size: 15px; color: black; }
-    .option:hover { background: #007bff; color: white; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .option { padding: 14px; background: white; border: 1px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; font-size: 15px; color: black; }
+  .option:hover { background: #007bff; color: white; }
 
-    /* ==========================================================================
-       FLOATING ACTION BUTTON & UTILITY MENU STYLES
-       ========================================================================== */
-    .fab-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 4000;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-    .fab-main-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #007bff;
-      color: white;
-      font-size: 24px;
-      border: none;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease;
-    }
-    .fab-main-btn:active { transform: scale(0.95); }
-    .fab-menu {
-      display: none;
-      flex-direction: column;
-      background: white;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-      min-width: 180px;
-    }
-    .fab-menu button {
-      margin: 4px 0;
-      text-align: left;
-      font-size: 14px;
-      padding: 10px 12px;
-      border-radius: 4px;
-    }
+    /* FAB Menu Configuration */
+  .fab-container { position: fixed; bottom: 20px; right: 20px; z-index: 4000; display: flex; flex-direction: column; align-items: flex-end; }
+  .fab-main-btn { width: 56px; height: 56px; border-radius: 50%; background: #007bff; color: white; font-size: 24px; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
+  .fab-main-btn:active { transform: scale(0.95); }
+  .fab-menu { display: none; flex-direction: column; background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; margin-bottom: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2); min-width: 180px; }
+  .fab-menu button { margin: 4px 0; text-align: left; font-size: 14px; padding: 10px 12px; border-radius: 4px; }
 
-    /* ==========================================================================
-       ENTERPRISE FULL-SCREEN ADMIN ENVIRONMENT STYLES
-       ========================================================================== */
-    #adminControlConsole {
-      display: none;
+    /* Fullscreen Admin Panel Overlay */
+    #adminControlConsole { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0f172a; z-index: 5000; padding: 24px; overflow-y: auto; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .console-wrapper { max-width: 1100px; margin: 0 auto; }
+  .console-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 20px; margin-bottom: 24px; }
+  .console-title { margin: 0; font-size: 24px; color: #f8fafc; font-weight: 700; letter-spacing: -0.5px; }
+  .console-subtitle { margin: 4px 0 0 0; font-size: 13px; color: #94a3b8; }
+  .console-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 768px) {.console-layout { grid-template-columns: 1fr; gap: 16px; } }
+  .mgmt-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
+  .card-meta-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+  .card-title { font-size: 14px; font-weight: 600; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.75px; }
+  .card-badge { background: #334155; color: #94a3b8; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+  .input-group-label { font-size: 12px; color: #94a3b8; font-weight: 600; margin-bottom: 4px; display: block; }
+  .admin-input-text { background: #0f172a!important; border: 1px solid #475569!important; color: #f8fafc!important; border-radius: 6px!important; transition: border-color 0.15s ease; }
+  .admin-input-text:focus { border-color: #38bdf8!important; outline: none; }
+  .admin-select-list { background: #0f172a!important; border: 1px solid #475569!important; color: #f8fafc!important; border-radius: 6px!important; height: 160px!important; font-family: monospace; }
+  .action-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px 0; }
+  .btn-admin-primary { background: #0284c7; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; }
+  .btn-admin-primary:hover { background: #0369a1; }
+  .btn-admin-secondary { background: #f59e0b; color: #0f172a; font-weight: 600; border-radius: 6px; cursor: pointer; }
+  .btn-admin-secondary:hover { background: #d97706; }
+  .btn-admin-danger { background: #ef4444; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 6px; width: 100%; border: none; padding: 12px; font-size: 14px; }
+  .btn-admin-danger:hover { background: #dc2626; }
+  .btn-console-close { background: #475569; color: #f8fafc; font-weight: 600; font-size: 13px; width: auto; padding: 8px 18px; cursor: pointer; }
+  .btn-console-close:hover { background: #334155; }
+
+    /* Loader and Toast Banners */
+    #networkLoaderOverlay {
+      display: none!important;
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: #0f172a; 
-      z-index: 5000;
-      padding: 24px;
-      overflow-y: auto;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    .console-wrapper {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .console-header {
-      display: flex;
-      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 9999;
+      flex-direction: column;
       align-items: center;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
+      justify-content: center;
+      color: white;
     }
-    .console-title {
-      margin: 0;
-      font-size: 24px;
-      color: #f8fafc;
-      font-weight: 700;
-      letter-spacing: -0.5px;
+ .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #334155;
+      border-top: 5px solid #38bdf8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
     }
-    .console-subtitle {
-      margin: 4px 0 0 0;
-      font-size: 13px;
-      color: #94a3b8;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
-    .console-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+ .loader-text {
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    @media (max-width: 768px) {
-      .console-layout { grid-template-columns: 1fr; gap: 16px; }
+    #toastContainer {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      width: 90%;
+      max-width: 400px;
+      pointer-events: none;
     }
-    .mgmt-card {
+ .toast-msg {
       background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-    }
-    .card-meta-header {
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 10px;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: #38bdf8;
-      text-transform: uppercase;
-      letter-spacing: 0.75px;
-    }
-    .card-badge {
-      background: #334155;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 20px;
-    }
-    .input-group-label {
-      font-size: 12px;
-      color: #94a3b8;
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: block;
-    }
-    .admin-input-text {
-      background: #0f172a !important;
-      border: 1px solid #475569 !important;
-      color: #f8fafc !important;
-      border-radius: 6px !important;
-      transition: border-color 0.15s ease;
-    }
-    .admin-input-text:focus {
-      border-color: #38bdf8 !important;
-      outline: none;
-    }
-    .admin-select-list {
-      background: #0f172a !important;
-      border: 1px solid #475569 !important;
-      color: #f8fafc !important;
-      border-radius: 6px !important;
-      height: 160px !important;
-      font-family: monospace;
-    }
-    .action-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 8px 0 16px 0;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .btn-admin-primary { background: #0284c7; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; }
-    .btn-admin-primary:hover { background: #0369a1; }
-    .btn-admin-secondary { background: #f59e0b; color: #0f172a; font-weight: 600; border-radius: 6px; cursor: pointer; }
-    .btn-admin-secondary:hover { background: #d97706; }
-    .btn-admin-danger { background: #ef4444; color: white; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 6px; width: 100%; border: none; padding: 12px; font-size: 14px; }
-    .btn-admin-danger:hover { background: #dc2626; }
-    .btn-console-close { background: #475569; color: #f8fafc; font-weight: 600; font-size: 13px; width: auto; padding: 8px 18px; cursor: pointer; }
-    .btn-console-close:hover { background: #334155; }
+ .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ .toast-msg.success { border-left: 4px solid #10b981; }
+ .toast-msg.error { border-left: 4px solid #ef4444; }
+ .toast-msg.info { border-left: 4px solid #0284c7; }
   </style>
 </head>
 <body>
+  <div id="networkLoaderOverlay">
+    <div class="loading-spinner"></div>
+    <div id="loaderText" class="loader-text">Loading...</div>
+  </div>
+
+  <div id="toastContainer"></div>
+
   <h1 style="margin:8px 0; font-size:20px;">🚤 Boat Security Headcount</h1>
 
   <div class="gsync">
@@ -221,17 +162,51 @@
   <input type="text" id="notes" placeholder="Notes">
   <button onclick="addEntry()">Add Entry</button>
 
-  <div style="margin:12px 0;">
-    <input type="text" id="search" placeholder="Search..." onkeyup="filterTable()">
-    <select id="dateRange" onchange="filterTable()">
-      <option value="30">Past 30 Days</option>
-      <option value="thisMonth">This Month</option>
-      <option value="lastMonth">Last Month</option>
-      <option value="all">All Records</option>
-    </select>
+  <div style="background: #ffffff; padding: 15px; border-radius: 8px; margin: 12px 0; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+    <strong style="font-size: 13.5px; color: #475569; display: block; margin-bottom: 8px;">🔍 Dynamic Search & Multi-Filter Console</strong>
+    
+    <input type="text" id="search" placeholder="Search Name, Role, Location or Notes..." onkeyup="filterTable()" style="border: 1px solid #cbd5e1; margin-bottom: 8px; font-size:14px; padding:10px;">
+    
+    <div class="btn-grid" style="grid-template-columns: 1fr 1fr; gap: 8px;">
+      <div>
+        <label style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">Time Frame</label>
+        <select id="dateRange" onchange="handleTimeFilterChange()" style="border: 1px solid #cbd5e1; font-size:13.5px; padding:8px;">
+          <option value="all">All Records</option>
+          <option value="hour">Past Hour</option>
+          <option value="today">Today</option>
+          <option value="yesterday">Yesterday</option>
+          <option value="thisWeek">This Week (Mon-Sun)</option>
+          <option value="7days">Past 7 Days (1 Week)</option>
+          <option value="thisMonth">This Month</option>
+          <option value="lastMonth">Last Month</option>
+          <option value="custom">Custom Date Range...</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">Verify Boarding Status</label>
+        <select id="filterStatus" onchange="filterTable()" style="border: 1px solid #cbd5e1; font-size:13.5px; padding:8px;">
+          <option value="all">All Statuses</option>
+          <option value="On Board">On Board Only</option>
+          <option value="Off Board">Off Board Only</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="customDateContainer" style="display: none; margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+      <div class="btn-grid" style="grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div>
+          <label style="font-size: 11.5px; font-weight: bold; color: #64748b;">Start Date</label>
+          <input type="date" id="customStartDate" onchange="filterTable()" style="border: 1px solid #cbd5e1; padding: 8px; margin: 2px 0; font-size:13px;">
+        </div>
+        <div>
+          <label style="font-size: 11.5px; font-weight: bold; color: #64748b;">End Date</label>
+          <input type="date" id="customEndDate" onchange="filterTable()" style="border: 1px solid #cbd5e1; padding: 8px; margin: 2px 0; font-size:13px;">
+        </div>
+      </div>
+    </div>
   </div>
 
-  <p><strong>Total Shown: <span id="count">0</span></strong></p>
+  <p><strong>Total Shown matching filters: <span id="count">0</span></strong></p>
   
   <div class="table-container" id="pdfReportWrapper">
     <table id="dataTable">
@@ -249,22 +224,22 @@
   </div>
 
   <div style="margin:25px 0 10px 0; padding:15px; background: #e2e8f0; border-radius:8px; border:1px solid #cbd5e1;">
-    <strong style="font-size:14px; color:#1e293b; display:block; margin-bottom:5px;">💬 WhatsApp & Clipboard Exchange Engine</strong>
-    <p style="font-size:12px; color:#475569; margin: 0 0 10px 0;">Generate plain text blocks to share or paste text from a received WhatsApp report to import records directly.</p>
+    <strong style="font-size:14px; color:#1e293b; display:block; margin-bottom:5px;">💬 WhatsApp Data Exchange Terminal</strong>
+    <p style="font-size:12px; color:#475569; margin: 0 0 10px 0;">👉 <b>To Import:</b> Press and hold your finger in the white box below, choose <b>Paste</b>, then click the green Parse button.</p>
     
     <div class="btn-grid" style="margin-bottom:6px;">
-      <button onclick="executeClipboardCopyOnly()" style="background:#6366f1; font-weight:bold; font-size:13px;">📋 Copy Box Content</button>
+      <button onclick="executeClipboardCopyOnly()" style="background:#6366f1; font-weight:bold; font-size:13px;">📋 Copy Box Text for WhatsApp</button>
       <button onclick="executeClipboardPasteOnly()" style="background:#ec4899; font-weight:bold; font-size:13px;">📋 Paste from Clipboard</button>
     </div>
 
-    <textarea id="rawTextBackupArea" placeholder="Text report output shows here... Or paste an incoming WhatsApp log stream directly into this box to restore/import." style="width:100%; height:140px; padding:8px; border-radius:6px; font-family:monospace; font-size:12px; box-sizing:border-box; border:1px solid #cbd5e1; resize:vertical; background: #ffffff; color:#000000;"></textarea>
+    <textarea id="rawTextBackupArea" placeholder="Paste your WhatsApp text block here using a mobile long-press... Then tap the green button below." style="width:100%; height:140px; padding:8px; border-radius:6px; font-family:monospace; font-size:12px; box-sizing:border-box; border:1px solid #cbd5e1; resize:vertical; background: #ffffff; color:#000000;"></textarea>
     
-    <div class="btn-grid" style="margin-top:6px;">
-      <button onclick="generateRawTextPayload()" style="background:#475569; font-weight:bold; font-size:13px;">⚙️ Generate Logs to Box</button>
+    <div class="btn-grid" style="margin-top:8px;">
+      <button onclick="generateRawTextPayload()" style="background:#475569; font-weight:bold; font-size:13px;">⚙️ Generate Text to Box</button>
       <button onclick="restoreFromRawTextPayload()" style="background:#25d366; font-weight:bold; font-size:13px; color:#ffffff;">📥 Parse & Import Box Text</button>
     </div>
 
-    <button onclick="clearAllDataEntries()" style="background:#dc3545; font-weight:bold; font-size:14px; margin-top:10px; padding:12px;">🗑️ Clear All Local Data (Reset Day)</button>
+    <button onclick="clearAllDataEntries()" style="background:#dc3545; font-weight:bold; font-size:14px; margin-top:15px; padding:12px;">🗑️ Clear All Local Data (Reset Day)</button>
   </div>
 
   <div id="roleModal">
@@ -313,7 +288,7 @@
       <div class="console-header">
         <div>
           <h2 class="console-title">⚙️ System Configuration Console</h2>
-          <p class="console-subtitle">Modify internal metadata dictionaries, global lookup values, and operational arrays securely.</p>
+          <p class="console-subtitle">Modify internal metadata dictionaries arrays securely.</p>
         </div>
         <button onclick="terminateConsoleSession()" class="btn-console-close">🔒 Lock & Exit Console</button>
       </div>
@@ -324,18 +299,14 @@
             <span class="card-title">🎭 Roles Metadata Dictionary</span>
             <span id="roleCountBadge" class="card-badge">0 items</span>
           </div>
-          
           <label class="input-group-label">Active Working Input String</label>
           <input type="text" id="consoleRoleInput" class="admin-input-text" placeholder="Specify unique role label...">
-          
           <div class="action-btn-row">
             <button onclick="executeAddRole()" class="btn-admin-primary">+ Append New Item</button>
             <button onclick="executeUpdateRole()" class="btn-admin-secondary">💾 Save Selected Edit</button>
           </div>
-          
           <label class="input-group-label">Global Registry Dataset Lookups</label>
           <select id="consoleRoleSelect" size="10" onchange="syncRoleInputFromSelection()" class="admin-select-list" style="width: 100%; margin-bottom: 5px;"></select>
-          
           <button onclick="executeDeleteRole()" class="btn-admin-danger">🗑️ Purge Target Item From Array</button>
         </div>
 
@@ -344,18 +315,14 @@
             <span class="card-title">📍 Fleet Sections & Locations Dictionary</span>
             <span id="sectionCountBadge" class="card-badge">0 items</span>
           </div>
-          
           <label class="input-group-label">Active Working Input String</label>
           <input type="text" id="consoleSectionInput" class="admin-input-text" placeholder="Specify unique area label...">
-          
           <div class="action-btn-row">
             <button onclick="executeAddSection()" class="btn-admin-primary">+ Append New Item</button>
             <button onclick="executeUpdateSection()" class="btn-admin-secondary">💾 Save Selected Edit</button>
           </div>
-          
           <label class="input-group-label">Global Registry Dataset Lookups</label>
           <select id="consoleSectionSelect" size="10" onchange="syncSectionInputFromSelection()" class="admin-select-list" style="width: 100%; margin-bottom: 5px;"></select>
-          
           <button onclick="executeDeleteSection()" class="btn-admin-danger">🗑️ Purge Target Item From Array</button>
         </div>
       </div>
@@ -363,12 +330,12 @@
   </div>
 
   <script>
-    let data = JSON.parse(localStorage.getItem('boatHeadcount')) || [];
+    let data = JSON.parse(localStorage.getItem('boatHeadcount')) || Array();
     let scriptUrl = localStorage.getItem('gsScriptUrl') || '';
     let editingIndex = -1;
 
-    const defaultRoles = ["Boat Captain","First Mate","Diving Instructor","Dive Master","Diver","Deckhand","Bosun","Engineer","Mechanic","Crew Member","Security Officer","Safety Officer","Medical Officer","Cook","Steward","Chef","Hostess","Guide","Photographer","Passenger","Guest"];
-    const defaultSections = ["Bridge","Deck","Engine Room","Galley","Cabin","Bow","Stern","Main Deck","Upper Deck","Lower Deck"];
+    const defaultRoles = Array("Boat Captain","First Mate","Diving Instructor","Dive Master","Diver","Deckhand","Bosun","Engineer","Mechanic","Crew Member","Security Officer","Safety Officer","Medical Officer","Cook","Steward","Chef","Hostess","Guide","Photographer","Passenger","Guest");
+    const defaultSections = Array("Bridge","Deck","Engine Room","Galley","Cabin","Bow","Stern","Main Deck","Upper Deck","Lower Deck");
 
     let rolesList = JSON.parse(localStorage.getItem('boatRoles')) || defaultRoles;
     let sectionsList = JSON.parse(localStorage.getItem('boatSections')) || defaultSections;
@@ -381,6 +348,44 @@
       localStorage.setItem('boatRoles', JSON.stringify(rolesList));
       localStorage.setItem('boatSections', JSON.stringify(sectionsList));
       refreshConsoleControls();
+    }
+
+    /* ==========================================================================
+       MOBILE OPTIMIZED TOASTS & LOADERS ENGINE
+       ========================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-msg ${type}`;
+      
+      let icon = '📡';
+      if (type === 'success') icon = '✅';
+      if (type === 'error') icon = '❌';
+
+      toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add('show');
+      }, 10);
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 3500);
+    }
+
+    function showLoader(message) {
+      const overlay = document.getElementById('networkLoaderOverlay');
+      document.getElementById('loaderText').textContent = message;
+      overlay.style.setProperty('display', 'flex', 'important');
+    }
+
+    function hideLoader() {
+      const overlay = document.getElementById('networkLoaderOverlay');
+      overlay.style.display = 'none';
     }
 
     function openRoleModal() {
@@ -422,7 +427,7 @@
       const section = document.getElementById('sectionInput').value.trim();
       const name = document.getElementById('name').value.trim();
 
-      if (!name) return alert("❌ Name is required!");
+      if (!name) return showToast("❌ Name is required!", "error");
 
       const entry = {
         id: Date.now(),
@@ -438,31 +443,92 @@
       saveToLocal();
       filterTable();
 
-      alert("✅ Entry Added!");
+      showToast("✅ Entry Added!", "success");
       document.getElementById('name').value = '';
       document.getElementById('notes').value = '';
     }
 
-    function filterTable() {
-      const search = document.getElementById('search').value.toLowerCase();
-      const range = document.getElementById('dateRange').value;
+    /* ==========================================================================
+       BRACKET-FREE PROFESSIONAL FILTERING LOGIC
+       ========================================================================== */
+    function handleTimeFilterChange() {
+      const val = document.getElementById('dateRange').value;
+      const container = document.getElementById('customDateContainer');
+      if (val === 'custom') {
+        container.style.display = 'block';
+      } else {
+        container.style.display = 'none';
+      }
+      filterTable();
+    }
 
+    function getFilteredData() {
+      const searchVal = document.getElementById('search').value.toLowerCase();
+      const timeFrame = document.getElementById('dateRange').value;
+      const statusVal = document.getElementById('filterStatus').value;
+      
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      
       const filtered = data.filter(row => {
-        const matches = [row.name, row.role, row.notes, row.section].some(f => (f || '').toLowerCase().includes(search));
-        if (!matches) return false;
-
+        // 1. Search Query Match
+        const matchesSearch = Array(row.name, row.role, row.notes, row.section).some(f => (f || '').toLowerCase().includes(searchVal));
+        if (!matchesSearch) return false;
+        
+        // 2. Status Match
+        if (statusVal!== 'all' && row.status!== statusVal) return false;
+        
+        // 3. Time Frame Match
         const entryDate = new Date(row.timestamp);
-        const now = new Date();
-        if (range === "30") return (now - entryDate) / (86400000) <= 30;
-        if (range === "thisMonth") return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
-        if (range === "lastMonth") {
-          let m = now.getMonth() - 1; let y = now.getFullYear();
+        if (timeFrame === 'hour') {
+          return (now - entryDate) / 3600000 <= 1;
+        }
+        if (timeFrame === 'today') {
+          return entryDate >= startOfToday;
+        }
+        if (timeFrame === 'yesterday') {
+          const startOfYesterday = new Date(startOfToday.getTime() - 86400000);
+          return entryDate >= startOfYesterday && entryDate < startOfToday;
+        }
+        if (timeFrame === 'thisWeek') {
+          const day = startOfToday.getDay();
+          const diff = startOfToday.getDate() - day + (day === 0? -6 : 1);
+          const startOfWeek = new Date(startOfToday.setDate(diff));
+          return entryDate >= startOfWeek;
+        }
+        if (timeFrame === '7days') {
+          return (now - entryDate) / 86400000 <= 7;
+        }
+        if (timeFrame === 'thisMonth') {
+          return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
+        }
+        if (timeFrame === 'lastMonth') {
+          let m = now.getMonth() - 1;
+          let y = now.getFullYear();
           if (m < 0) { m = 11; y--; }
           return entryDate.getMonth() === m && entryDate.getFullYear() === y;
         }
+        if (timeFrame === 'custom') {
+          const startInput = document.getElementById('customStartDate').value;
+          const endInput = document.getElementById('customEndDate').value;
+          if (startInput) {
+            const sDate = new Date(startInput);
+            if (entryDate < sDate) return false;
+          }
+          if (endInput) {
+            const eDate = new Date(endInput);
+            eDate.setHours(23, 59, 59, 999);
+            if (entryDate > eDate) return false;
+          }
+        }
         return true;
       });
+      
+      return filtered;
+    }
 
+    function filterTable() {
+      const filtered = getFilteredData();
       renderTable(filtered);
     }
 
@@ -489,10 +555,12 @@
     }
 
     function editEntry(idx) {
-      const realIndex = data.findIndex(r => r.id === data[idx].id);
+      const targetItem = data.slice(idx, idx + 1).pop();
+      if (!targetItem) return;
+      const realIndex = data.findIndex(r => r.id === targetItem.id);
       if (realIndex === -1) return;
       editingIndex = realIndex;
-      const entry = data[realIndex];
+      const entry = data.slice(realIndex, realIndex + 1).pop();
       document.getElementById('editName').value = entry.name;
       document.getElementById('editRole').value = entry.role;
       document.getElementById('editSection').value = entry.section || '';
@@ -502,7 +570,7 @@
 
     function saveEdit() {
       if (editingIndex === -1) return;
-      const entry = data[editingIndex];
+      const entry = data.slice(editingIndex, editingIndex + 1).pop();
       entry.name = document.getElementById('editName').value.trim();
       entry.role = document.getElementById('editRole').value.trim();
       entry.section = document.getElementById('editSection').value.trim();
@@ -510,6 +578,7 @@
       saveToLocal();
       filterTable();
       closeEditModal();
+      showToast("💾 Changes Saved Successfully!", "success");
     }
 
     function closeEditModal() {
@@ -519,76 +588,87 @@
 
     function deleteEntry(idx) {
       if (!confirm("Delete this entry?")) return;
-      const realIndex = data.findIndex(r => r.id === data[idx].id);
+      const targetItem = data.slice(idx, idx + 1).pop();
+      if (!targetItem) return;
+      const realIndex = data.findIndex(r => r.id === targetItem.id);
       if (realIndex > -1) {
         data.splice(realIndex, 1);
         saveToLocal();
         filterTable();
+        showToast("🗑️ Log Entry Deleted.", "success");
       }
     }
 
     function saveScriptUrl() {
       scriptUrl = document.getElementById('scriptUrl').value.trim();
       localStorage.setItem('gsScriptUrl', scriptUrl);
-      alert("✅ Web App Sync URL Saved!");
+      showToast("✅ Web App Sync URL Saved!", "success");
     }
 
     /* ==========================================================================
        SECURE GOOGLE SHEETS LIVE INTEGRATION ENGINE API CONNECTORS
        ========================================================================== */
     function loadFromSheet() {
-      if (!scriptUrl) return alert("❌ Setup Required: Please configure your deployed Web App URL string first!");
+      if (!scriptUrl) return showToast("❌ Setup Required: Save Web App URL first!", "error");
       
-      alert("📡 Contacting Secure API Ecosystem... Please wait.");
+      showLoader("Fetching Database from Google Drive...");
+      
       fetch(scriptUrl)
-        .then(response => response.json())
-        .then(remotePayload => {
+    .then(response => response.json())
+    .then(remotePayload => {
+          hideLoader();
           if (remotePayload.error) {
-            alert(`⚠️ Server Response: ${remotePayload.error}`);
+            showToast(`⚠️ Server Response: ${remotePayload.error}`, "error");
           } else if (Array.isArray(remotePayload)) {
             data = remotePayload;
             saveToLocal();
             filterTable();
-            alert(`📥 Load Successful! Synchronized ${remotePayload.length} entries.`);
+            showToast(`📥 Synchronized ${remotePayload.length} entries successfully!`, "success");
           }
         })
-        .catch(err => {
+    .catch(err => {
           console.error(err);
-          alert("❌ Access Error: Drop encountered. Verify code is set to 'Anyone' on deployment layout.");
+          hideLoader();
+          showToast("❌ Access Error: Handshake timed out or URL is invalid.", "error");
         });
     }
 
     function syncToSheet() {
-      if (!scriptUrl) return alert("❌ Configuration Deficit: Missing master server script API routing address.");
-      if (data.length === 0) return alert("⚠️ Empty State: Local database cache log stream contains no items to send.");
+      if (!scriptUrl) return showToast("❌ Missing sync script target URL setup.", "error");
+      if (data.length === 0) return showToast("⚠️ No logs available locally to synchronize.", "error");
+      if (!confirm(`🚀 Transmit ${data.length} records to Google Sheet?`)) return;
 
-      if (!confirm(`🚀 Initialize Sync: You are about to transmit ${data.length} records. Continue?`)) return;
+      showLoader("Uploading Headcount to Google Drive...");
 
+      // Setting content-type to "text/plain" skips the complex OPTIONS preflight check, preventing mobile CORS blocks
       fetch(scriptUrl, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data)
       })
-      .then(() => {
-        alert("📤 Data Packet Dispatched safely.");
+  .then(() => {
+        hideLoader();
+        showToast("📤 Data successfully sent to Google Sheets!", "success");
       })
-      .catch(err => {
+  .catch(err => {
         console.error(err);
-        alert("❌ Transmission Exception: Cloud data stream handshake connection failure.");
+        hideLoader();
+        showToast("❌ Transmission Exception: Handshake connection failure.", "error");
       });
     }
 
     /* ==========================================================================
-       EXPORT TO EXCEL METRIC COMPILATION (DYNAMIC COLUMN AUTO-FIT)
-       ========================================================================== */
+       EXPORT TO EXCEL METRIC COMPILATION (FILTER RECOGNISING CODES)
+       ========================================================================= */
     function exportExcel() {
       const menu = document.getElementById('fabActionMenu');
       if(menu && menu.style.display === 'flex') toggleFloatingActionHub();
       
-      if(data.length === 0) return alert("❌ Process Aborted: Current view is empty.");
+      const activeData = getFilteredData();
+      if(activeData.length === 0) return showToast("❌ Process Aborted: No filtered logs to export.", "error");
       
-      let worksheetData = data.map(row => ({
+      let worksheetData = activeData.map(row => ({
         "Time Stamp Log": new Date(row.timestamp).toLocaleString(),
         "Full Legal Name": row.name,
         "Assigned Duty Role": row.role,
@@ -599,92 +679,76 @@
 
       let wb = XLSX.utils.book_new();
       let ws = XLSX.utils.json_to_sheet(worksheetData);
-
-      const maxColWidths = [];
+      const maxColWidths = Array();
       worksheetData.forEach(row => {
         Object.keys(row).forEach((key, colIndex) => {
-          const valueStr = row[key] ? row[key].toString() : '';
+          const rawVal = Reflect.get(row, key);
+          const valueStr = rawVal? rawVal.toString() : '';
           const currentLength = Math.max(valueStr.length, key.length);
-          if (!maxColWidths[colIndex] || currentLength > maxColWidths[colIndex]) {
-            maxColWidths[colIndex] = currentLength;
+          const existingMax = maxColWidths.slice(colIndex, colIndex + 1).pop() || 0;
+          if (currentLength > existingMax) {
+            maxColWidths.splice(colIndex, 1, currentLength);
           }
         });
       });
-      ws['!cols'] = maxColWidths.map(width => ({ wch: width + 5 }));
-
+      Reflect.set(ws, '!cols', maxColWidths.map(width => ({ wch: width + 5 })));
       XLSX.utils.book_append_sheet(wb, ws, "Headcount Database");
-      XLSX.writeFile(wb, `Security_Headcount_Report_${new Date().toISOString().split('T')[0]}.xlsx`);
+      
+      const fileDate = new Date().toISOString().split('T').slice(0, 1).pop();
+      XLSX.writeFile(wb, `Filtered_Security_Report_${fileDate}.xlsx`);
     }
 
     /* ==========================================================================
-       TRUE DIRECT PDF DOWNLOAD ENGINE RUNTIME via NATIVE jspdf + jspdf-autotable (iOS & Android Hardened)
+       TRUE DIRECT PDF DOWNLOAD ENGINE RUNTIME (FILTER RECOGNISING CODES)
        ========================================================================== */
     function executeDirectPdfDownload() {
       toggleFloatingActionHub();
-      if (data.length === 0) return alert("⚠️ Log dataset registry empty. Nothing to print onto PDF layout.");
+      
+      const activeData = getFilteredData();
+      if (activeData.length === 0) return showToast("⚠️ Log dataset registry empty matching current filter.", "error");
 
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
 
-      doc.setFont("Helvetica", "bold");
-      doc.setFontSize(18);
-      doc.setTextColor(0, 123, 255); 
+      doc.setFont("Helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(0, 123, 255); 
       doc.text("🚤 Boat Security Headcount Logs", 14, 15);
+      doc.setFont("Helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(100, 116, 139);
+      doc.text(`Generated on: ${new Date().toLocaleString()} | Count: ${activeData.length} filtered items`, 14, 21);
 
-      doc.setFont("Helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(100, 116, 139);
-      const executionTimestampStr = `Generated on: ${new Date().toLocaleString()} | Count: ${data.length}`;
-      doc.text(executionTimestampStr, 14, 21);
-
-      const tableRowsData = data.map(item => [
-        new Date(item.timestamp).toLocaleString(),
-        item.name,
-        item.role,
-        item.status,
-        item.section || '',
-        item.notes || ''
-      ]);
-
-      const tableHeaders = [["Time", "Name", "Role", "Status", "Section", "Notes"]];
-
+      const tableRowsData = activeData.map(item => Array(
+        new Date(item.timestamp).toLocaleString(), item.name, item.role, item.status, item.section || '', item.notes || ''
+      ));
       doc.autoTable({
-        head: tableHeaders,
+        head: Array(Array("Time", "Name", "Role", "Status", "Section", "Notes")),
         body: tableRowsData,
-        startY: 26,
-        theme: 'grid',
-        headStyles: { fillColor: [0, 123, 255], textColor: [255, 255, 255], fontStyle: 'bold' },
+        startY: 26, theme: 'grid',
+        headStyles: { fillColor: Array(0, 123, 255), textColor: Array(255, 255, 255), fontStyle: 'bold' },
         styles: { font: "Helvetica", fontSize: 9, overflow: 'linebreak', cellPadding: 3 },
-        columnStyles: {
-          0: { cellWidth: 38 }, 
-          1: { cellWidth: 35 }, 
-          2: { cellWidth: 35 }, 
-          3: { cellWidth: 25 }, 
-          4: { cellWidth: 35 }, 
-          5: { cellWidth: 'auto' } 
-        }
+        columnStyles: { 0: { cellWidth: 38 }, 1: { cellWidth: 35 }, 2: { cellWidth: 35 }, 3: { cellWidth: 25 }, 4: { cellWidth: 35 }, 5: { cellWidth: 'auto' } }
       });
 
-      const filename = `Boat_Headcount_Report_${new Date().toISOString().split('T')[0]}.pdf`;
+      const fileDate = new Date().toISOString().split('T').slice(0, 1).pop();
+      const filename = `Filtered_Headcount_Report_${fileDate}.pdf`;
       if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        const blobUri = doc.output('bloburl');
-        window.location.href = blobUri;
+        window.location.href = doc.output('bloburl');
       } else {
         doc.save(filename);
       }
     }
 
     /* ==========================================================================
-       WHATSAPP STANDARD TEXT STRUCTURE GENERATOR ENGINE
+       WHATSAPP TEXT PACKING & PARSING ENGINE (FILTER RECOGNISING CODES)
        ========================================================================== */
     function generateRawTextPayload() {
-      if(data.length === 0) return alert("⚠️ No log entries exist to generate text backup data.");
+      const activeData = getFilteredData();
+      if(activeData.length === 0) return showToast("⚠️ No log entries exist matching active filters to format.", "error");
       
-      let textOutput = "📋 BOAT SECURITY HEADCOUNT REPORT\n";
+      let textOutput = "📋 BOAT SECURITY HEADCOUNT REPORT (FILTERED)\n";
       textOutput += `Generated: ${new Date().toLocaleString()}\n`;
+      textOutput += `Total Items: ${activeData.length}\n`;
       textOutput += "====================================\n\n";
       
-      data.forEach((item) => {
+      activeData.forEach((item) => {
         textOutput += `📌 NAME: ${item.name}\n`;
         textOutput += `ROLE: ${item.role}\n`;
         textOutput += `STATUS: ${item.status}\n`;
@@ -695,20 +759,20 @@
       });
 
       document.getElementById('rawTextBackupArea').value = textOutput.trim();
-      alert("⚙️ Standard formatting generated into the text field below!");
+      showToast("⚙️ Formatting Generated Successfully!", "success");
     }
 
     function executeClipboardCopyOnly() {
       const targetArea = document.getElementById('rawTextBackupArea');
-      if(!targetArea.value.trim()) return alert("⚠️ Text area is empty! Generate logs first.");
+      if(!targetArea.value.trim()) return showToast("⚠️ Generate text data inside the box first!", "error");
       
       targetArea.select();
       targetArea.setSelectionRange(0, 99999);
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(targetArea.value.trim())
-          .then(() => alert("📋 Content successfully copied to clipboard! Ready to paste into WhatsApp."))
-          .catch(() => runLegacyFallbackCopy(targetArea.value.trim()));
+       .then(() => showToast("📋 Copied to clipboard! Ready to paste.", "success"))
+       .catch(() => runLegacyFallbackCopy(targetArea.value.trim()));
       } else {
         runLegacyFallbackCopy(targetArea.value.trim());
       }
@@ -716,51 +780,45 @@
 
     function runLegacyFallbackCopy(text) {
       try {
-        const successful = document.execCommand('copy');
-        if (successful) alert("📋 Content successfully copied to clipboard! (Fallback Mode)");
-        else alert("❌ Clipboard copying failed. Please select text manually.");
+        if (document.execCommand('copy')) showToast("📋 Copied to clipboard! (Fallback)", "success");
+        else showToast("❌ Copy failed. Select text manually inside box.", "error");
       } catch (err) {
-        alert("❌ Clipboard copying failed. Please select text manually.");
+        showToast("❌ Copy failed. Select text manually inside box.", "error");
       }
     }
 
     function executeClipboardPasteOnly() {
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText()
-          .then(clipText => {
-            if(!clipText.trim()) return alert("⚠️ Clipboard appears to be empty.");
+      .then(clipText => {
+            if(!clipText.trim()) return showToast("⚠️ Clipboard appears to be empty.", "error");
             document.getElementById('rawTextBackupArea').value = clipText.trim();
-            alert("📋 Text successfully pasted from clipboard!");
+            showToast("📋 Text successfully pasted from clipboard!", "success");
           })
-          .catch(() => {
-            alert("💡 Mobile Notice: Press down directly inside the text window to paste manually via the native mobile popover menu.");
+      .catch(() => {
+            showToast("💡 Notice: Paste manually inside the box via mobile popover.", "info");
           });
       } else {
-        alert("💡 Mobile Notice: Press down directly inside the text window to paste manually via the native mobile popover menu.");
+        showToast("💡 Notice: Paste manually inside the box via mobile popover.", "info");
       }
     }
 
-    /* ==========================================================================
-       DYNAMICS PARSER: WHATSAPP FORMAT TEXT BACKWARD IMPORT ENGINE
-       ========================================================================== */
     function restoreFromRawTextPayload() {
       const textSource = document.getElementById('rawTextBackupArea').value.trim();
-      if(!textSource) return alert("❌ Error: Please paste or load the target text layout inside the exchange box first.");
+      if(!textSource) return showToast("❌ Error: Paste your copied text report layout inside the box window first.", "error");
       
       try {
-        // Splitting dataset entries cleanly by looking for custom structural horizontal rule cuts
         const rawBlocks = textSource.split(/------------------------------------/);
-        const importedArray = [];
+        const importedArray = Array();
         let seedId = Date.now();
 
         rawBlocks.forEach(block => {
           if (!block.trim()) return;
           
           let entry = { id: seedId++, timestamp: new Date().toISOString() };
-          const lines = block.split('\n');
+          const lines = block.split(/\r?\n/);
           
           lines.forEach(line => {
-            // Processing both clean and bold line variables cleanly
             let cleanLine = line.replace(/\*/g, '').trim(); 
             const delimiterIndex = cleanLine.indexOf(':');
             if (delimiterIndex === -1) return;
@@ -771,8 +829,8 @@
             if (labelKey === "NAME") entry.name = fieldVal;
             if (labelKey === "ROLE") entry.role = fieldVal || 'Not Specified';
             if (labelKey === "STATUS") entry.status = fieldVal || 'On Board';
-            if (labelKey === "SECTION") entry.section = (fieldVal === 'N/A') ? '' : fieldVal;
-            if (labelKey === "NOTES") entry.notes = (fieldVal === 'None') ? '' : fieldVal;
+            if (labelKey === "SECTION") entry.section = (fieldVal === 'N/A' || fieldVal === 'None')? '' : fieldVal;
+            if (labelKey === "NOTES") entry.notes = (fieldVal === 'None' || fieldVal === 'N/A')? '' : fieldVal;
             if (labelKey === "TIME") entry.timestamp = fieldVal || new Date().toISOString();
           });
 
@@ -782,169 +840,126 @@
         });
 
         if(importedArray.length > 0) {
-          if(confirm(`⚠️ Confirm Import: Do you want to overwrite your active app session with these ${importedArray.length} items parsed from the text area layout?`)) {
+          if(confirm(`⚠️ Overwrite app state with these ${importedArray.length} items parsed from the paste data window?`)) {
             data = importedArray;
             saveToLocal();
             filterTable();
-            alert("💾 Local Logs Successfully Parsed and Imported!");
+            showToast("💾 Success! Log list rebuilt and loaded.", "success");
           }
         } else {
-          alert("❌ Parsing Failure: The data structure could not be mapped. Make sure you are copying the full text output accurately.");
+          showToast("❌ Parsing Failure: Structural fields couldn't be detected.", "error");
         }
       } catch(e) {
-        alert("❌ Import Cancelled: Structural exceptions detected during parsing execution.");
+        showToast("❌ Processing cancelled due to a structure parsing exception.", "error");
       }
     }
 
-    /* ==========================================================================
-       LOCAL CLEANUP FUNCTIONALITY
-       ========================================================================== */
     function clearAllDataEntries() {
-      if (data.length === 0) {
-        return alert("⚠️ The list is already completely empty. No data to clear.");
-      }
-      
-      const firstConfirm = confirm("⚠️ WARNING: You are about to wipe out ALL headcount records currently saved on this device. This cannot be undone.");
-      if (firstConfirm) {
-        const secondConfirm = confirm("🚨 ARE YOU SURE? Confirming this will clear out your dashboard for a fresh log session.");
-        if (secondConfirm) {
-          data = [];
-          saveToLocal();
-          filterTable();
+      if (data.length === 0) return showToast("⚠️ Data view layout is already completely empty.", "error");
+      if (confirm("⚠️ WARNING: You are about to clear ALL local items saved on this screen. This cannot be undone.")) {
+        if (confirm("🚨 ARE YOU SURE? Clear current records?")) {
+          data = Array(); saveToLocal(); filterTable();
           document.getElementById('rawTextBackupArea').value = '';
-          alert("🗑️ All headcount records have been purged. Your local view is ready for another day!");
+          showToast("🗑️ Clean session initialized.", "success");
         }
       }
     }
 
-    /* ==========================================================================
-       FLOATING ACTION HUB CAPABILITIES
-       ========================================================================== */
     function toggleFloatingActionHub() {
       const menu = document.getElementById('fabActionMenu');
       const trigger = document.getElementById('fabPrimaryTrigger');
       if (menu.style.display === 'flex') {
-        menu.style.display = 'none';
-        trigger.textContent = '⚡';
-        trigger.style.background = '#007bff';
+        menu.style.display = 'none'; trigger.textContent = '⚡'; trigger.style.background = '#007bff';
       } else {
-        menu.style.display = 'flex';
-        trigger.textContent = '×';
-        trigger.style.background = '#475569';
+        menu.style.display = 'flex'; trigger.textContent = '×'; trigger.style.background = '#475569';
       }
     }
 
     function dispatchWhatsAppReport() {
       toggleFloatingActionHub();
-      if(data.length === 0) return alert("⚠️ Log dataset registry empty. Nothing to report summary.");
+      const activeData = getFilteredData();
+      if(activeData.length === 0) return showToast("⚠️ Logs empty matching active filters. Nothing to send.", "error");
       
       generateRawTextPayload();
       const textReport = document.getElementById('rawTextBackupArea').value;
-      const encodedMsg = encodeURIComponent(textReport);
-      window.open(`https://api.whatsapp.com/send?text=${encodedMsg}`, '_blank');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(textReport)}`, '_blank');
     }
 
-    /* ==========================================================================
-       ENTERPRISE CONSOLE LOGIC SUITE
-       ========================================================================= */
     function verifyAdminAccess() {
-      const securityToken = prompt("🔒 Restricted Access Layer. Provide Console Master Password:");
+      const securityToken = prompt("🔒 System Admin Key Protected Access Layer:");
       if (securityToken === "1234") {
-        document.getElementById('adminControlConsole').style.display = 'block';
-        refreshConsoleControls();
-      } else if (securityToken !== null) {
-        alert("❌ Authentication Failure: Invalid Admin Key Signature.");
+        document.getElementById('adminControlConsole').style.display = 'block'; refreshConsoleControls();
+      } else if (securityToken!== null) {
+        showToast("❌ Access denied.", "error");
       }
     }
 
-    function terminateConsoleSession() {
-      document.getElementById('adminControlConsole').style.display = 'none';
-    }
+    function terminateConsoleSession() { document.getElementById('adminControlConsole').style.display = 'none'; }
 
     function refreshConsoleControls() {
       const roleSelect = document.getElementById('consoleRoleSelect');
       const sectionSelect = document.getElementById('consoleSectionSelect');
-      
-      roleSelect.innerHTML = '';
-      sectionSelect.innerHTML = '';
+      roleSelect.innerHTML = ''; sectionSelect.innerHTML = '';
 
       rolesList.forEach((val, idx) => {
-        let opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `[Idx: ${String(idx).padStart(2, '0')}] ${val}`;
-        roleSelect.appendChild(opt);
+        let opt = document.createElement('option'); opt.value = idx;
+        opt.textContent = ` ${val}`; roleSelect.appendChild(opt);
       });
-
       sectionsList.forEach((val, idx) => {
-        let opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `[Idx: ${String(idx).padStart(2, '0')}] ${val}`;
-        sectionSelect.appendChild(opt);
+        let opt = document.createElement('option'); opt.value = idx;
+        opt.textContent = ` ${val}`; sectionSelect.appendChild(opt);
       });
 
-      document.getElementById('roleCountBadge').textContent = `${rolesList.length} items registered`;
-      document.getElementById('sectionCountBadge').textContent = `${sectionsList.length} items registered`;
-      
-      syncRoleInputFromSelection();
-      syncSectionInputFromSelection();
+      document.getElementById('roleCountBadge').textContent = `${rolesList.length} items`;
+      document.getElementById('sectionCountBadge').textContent = `${sectionsList.length} items`;
+      syncRoleInputFromSelection(); syncSectionInputFromSelection();
     }
 
     function syncRoleInputFromSelection() {
       const sel = document.getElementById('consoleRoleSelect');
-      document.getElementById('consoleRoleInput').value = (sel.selectedIndex !== -1) ? rolesList[sel.value] : '';
+      const idx = parseInt(sel.value, 10);
+      document.getElementById('consoleRoleInput').value = (!isNaN(idx) && idx!== -1)? rolesList.slice(idx, idx + 1).pop() : '';
     }
-
     function syncSectionInputFromSelection() {
       const sel = document.getElementById('consoleSectionSelect');
-      document.getElementById('consoleSectionInput').value = (sel.selectedIndex !== -1) ? sectionsList[sel.value] : '';
+      const idx = parseInt(sel.value, 10);
+      document.getElementById('consoleSectionInput').value = (!isNaN(idx) && idx!== -1)? sectionsList.slice(idx, idx + 1).pop() : '';
     }
-
     function executeAddRole() {
       const targetStr = document.getElementById('consoleRoleInput').value.trim();
-      if(!targetStr) return alert("❌ Error: String field is empty.");
-      rolesList.push(targetStr);
-      saveListsToLocal();
+      if(!targetStr) return; rolesList.push(targetStr); saveListsToLocal();
+      showToast("🎭 Added new Role option.", "success");
     }
-
     function executeUpdateRole() {
-      const sel = document.getElementById('consoleRoleSelect');
-      if(sel.selectedIndex === -1) return alert("❌ Operation Error: Please select an item from the registry list first.");
+      const sel = document.getElementById('consoleRoleSelect'); if(sel.selectedIndex === -1) return;
+      const idx = parseInt(sel.value, 10);
       const targetStr = document.getElementById('consoleRoleInput').value.trim();
-      if(!targetStr) return alert("❌ Error: String update definition empty.");
-      rolesList[sel.value] = targetStr;
-      saveListsToLocal();
+      if(!targetStr) return; rolesList.splice(idx, 1, targetStr); saveListsToLocal();
+      showToast("🎭 Option updated successfully.", "success");
     }
-
     function executeDeleteRole() {
-      const sel = document.getElementById('consoleRoleSelect');
-      if(sel.selectedIndex === -1) return alert("❌ Operation Error: You must pick an item first.");
-      if(!confirm(`Confirm removal of item "${rolesList[sel.value]}" permanently?`)) return;
-      rolesList.splice(sel.value, 1);
-      saveListsToLocal();
+      const sel = document.getElementById('consoleRoleSelect'); if(sel.selectedIndex === -1) return;
+      const idx = parseInt(sel.value, 10);
+      if(!confirm("Delete item?")) return; rolesList.splice(idx, 1); saveListsToLocal();
+      showToast("🎭 Option deleted from metadata.", "success");
     }
-
     function executeAddSection() {
       const targetStr = document.getElementById('consoleSectionInput').value.trim();
-      if(!targetStr) return alert("❌ Error: String field is empty.");
-      sectionsList.push(targetStr);
-      saveListsToLocal();
+      if(!targetStr) return; sectionsList.push(targetStr); saveListsToLocal();
+      showToast("📍 Added new Section option.", "success");
     }
-
     function executeUpdateSection() {
-      const sel = document.getElementById('consoleSectionSelect');
-      if(sel.selectedIndex === -1) return alert("❌ Operation Error: Please select an item from the registry list first.");
+      const sel = document.getElementById('consoleSectionSelect'); if(sel.selectedIndex === -1) return;
+      const idx = parseInt(sel.value, 10);
       const targetStr = document.getElementById('consoleSectionInput').value.trim();
-      if(!targetStr) return alert("❌ Error: String update definition empty.");
-      sectionsList[sel.value] = targetStr;
-      saveListsToLocal();
+      if(!targetStr) return; sectionsList.splice(idx, 1, targetStr); saveListsToLocal();
+      showToast("📍 Option updated successfully.", "success");
     }
-
     function executeDeleteSection() {
-      const sel = document.getElementById('consoleSectionSelect');
-      if(sel.selectedIndex === -1) return alert("❌ Operation Error: You must pick an item first.");
-      if(!confirm(`Confirm removal of item "${sectionsList[sel.value]}" permanently?`)) return;
-      sectionsList.splice(sel.value, 1);
-      saveListsToLocal();
+      const sel = document.getElementById('consoleSectionSelect'); if(sel.selectedIndex === -1) return;
+      const idx = parseInt(sel.value, 10);
+      if(!confirm("Delete item?")) return; sectionsList.splice(idx, 1); saveListsToLocal();
+      showToast("📍 Option deleted from metadata.", "success");
     }
 
     filterTable();
